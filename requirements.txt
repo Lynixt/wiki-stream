@@ -1,0 +1,4 @@
+kafka-python
+sseclient-py
+psycopg2-binary
+python-dotenv
