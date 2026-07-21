@@ -1,19 +1,19 @@
-# Real-Time Wikipedia Stream with Kafka and Databricks
+# Wiki Stream
 
-A streaming data pipeline that captures live Wikipedia edits, processes them through Apache Kafka, and stores them in Databricks (cloud data warehouse).
+Real-time streaming pipeline that captures live Wikipedia edits, processes them through Apache Kafka, and stores them in Databricks cloud data warehouse.
 
 ## Architecture
 
 ```
 [Wikipedia SSE API] → [Kafka Producer] → [Kafka Topic] → [Kafka Consumer] → [Databricks]
-    Real-time            Python          reddit-comments     Python           Cloud DW
+    Real-time            Python          wiki-changes       Python           Cloud DW
     firehose                                                                  wiki_changes
 ```
 
 ## How It Works
 
 1. **Producer** connects to Wikipedia's Server-Sent Events (SSE) stream of global edits
-2. Each edit is serialized to JSON and sent to a Kafka topic
+2. Each edit is serialized to JSON and sent to a Kafka topic (`wiki-changes`)
 3. **Consumer** reads from Kafka and writes to Databricks using the SQL connector
 4. Data is queryable instantly in Databricks SQL Warehouse
 
@@ -23,56 +23,49 @@ A streaming data pipeline that captures live Wikipedia edits, processes them thr
 - **Python** (kafka-python, databricks-sql-connector) - producer and consumer
 - **Databricks** (Community Edition) - cloud data warehouse
 - **Docker & Docker Compose** - local Kafka and Zookeeper
-- **Wikipedia SSE API** - free, no-auth streaming data source
+- **Wikipedia SSE API** - free, no-auth real-time data source
 
 ## How to Run
 
 1. Clone the repo
-
    ```
-   git clone https://github.com/Lynixt/reddit-stream.git
-   cd reddit-stream
+   git clone https://github.com/Lynixt/wiki-stream.git
+   cd wiki-stream
    ```
 
-2. Create a `.env` file:
+2. Install dependencies
+   ```
+   pip install -r requirements.txt
+   ```
 
+3. Create a `.env` file:
    ```
    DATABRICKS_HOST=your_host.cloud.databricks.com
    DATABRICKS_HTTP_PATH=/sql/1.0/warehouses/your_warehouse_id
    DATABRICKS_TOKEN=your_personal_access_token
    ```
 
-3. Install dependencies
-
-   ```
-   pip install -r requirements.txt
-   ```
-
 4. Start Kafka
-
    ```
    docker compose up -d
    ```
 
 5. Create the Kafka topic
-
    ```
-   docker exec -it reddit_kafka kafka-topics --create --topic reddit-comments --bootstrap-server localhost:9092 --partitions 1 --replication-factor 1
+   docker exec -it reddit_kafka kafka-topics --create --topic wiki-changes --bootstrap-server localhost:9092 --partitions 1 --replication-factor 1
    ```
 
 6. Run the producer
-
    ```
    python producer.py
    ```
 
 7. In a second terminal, run the consumer
-
    ```
    python consumer_databricks.py
    ```
 
-8. Query in Databricks SQL Editor
+8. Verify in Databricks SQL Editor
    ```sql
    SELECT COUNT(*) FROM wiki_stream.wiki_changes;
    SELECT * FROM wiki_stream.wiki_changes ORDER BY ingested_at DESC LIMIT 10;
@@ -81,9 +74,9 @@ A streaming data pipeline that captures live Wikipedia edits, processes them thr
 ## Sample Output
 
 ```
-Stored in Databricks: Chioma Uzodimma by Boredintheevening
-Stored in Databricks: Q25519242 by Estopedist1
-Stored in Databricks: File:Tin Shui Wai Station bus stop.jpg by LN9267
+Stored in Databricks: Deaths in 2026 by Folengo
+Stored in Databricks: File:Flag of the Scottish Republican Socialist Movement.svg by SchlurcherBot
+Stored in Databricks: المنتقمون: يوم القيامة by تامر
 ```
 
 ## What I Learned
@@ -93,6 +86,7 @@ Stored in Databricks: File:Tin Shui Wai Station bus stop.jpg by LN9267
 - Server-Sent Events (SSE) for live data ingestion
 - Databricks cloud data warehouse integration
 - SQL Warehouses and connection management
+- Secret management and Git security practices
 
 ## Portfolio
 
