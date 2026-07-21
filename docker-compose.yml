@@ -1,14 +1,14 @@
 services:
   zookeeper:
     image: confluentinc/cp-zookeeper:7.5.0
-    container_name: reddit_zookeeper
+    container_name: wiki_zookeeper
     environment:
       ZOOKEEPER_CLIENT_PORT: 2181
       ZOOKEEPER_TICK_TIME: 2000
 
   kafka:
     image: confluentinc/cp-kafka:7.5.0
-    container_name: reddit_kafka
+    container_name: wiki_kafka
     depends_on:
       - zookeeper
     ports:
@@ -21,7 +21,7 @@ services:
 
   postgres:
     image: postgres:15
-    container_name: reddit_postgres
+    container_name: wiki_postgres
     environment:
       POSTGRES_USER: dataengineer
       POSTGRES_PASSWORD: secretpassword

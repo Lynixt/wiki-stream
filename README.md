@@ -28,17 +28,20 @@ Real-time streaming pipeline that captures live Wikipedia edits, processes them 
 ## How to Run
 
 1. Clone the repo
+
    ```
    git clone https://github.com/Lynixt/wiki-stream.git
    cd wiki-stream
    ```
 
 2. Install dependencies
+
    ```
    pip install -r requirements.txt
    ```
 
 3. Create a `.env` file:
+
    ```
    DATABRICKS_HOST=your_host.cloud.databricks.com
    DATABRICKS_HTTP_PATH=/sql/1.0/warehouses/your_warehouse_id
@@ -46,21 +49,25 @@ Real-time streaming pipeline that captures live Wikipedia edits, processes them 
    ```
 
 4. Start Kafka
+
    ```
    docker compose up -d
    ```
 
 5. Create the Kafka topic
+
    ```
-   docker exec -it reddit_kafka kafka-topics --create --topic wiki-changes --bootstrap-server localhost:9092 --partitions 1 --replication-factor 1
+   docker exec -it wiki_kafka kafka-topics --create --topic wiki-changes --bootstrap-server localhost:9092 --partitions 1 --replication-factor 1
    ```
 
 6. Run the producer
+
    ```
    python producer.py
    ```
 
 7. In a second terminal, run the consumer
+
    ```
    python consumer_databricks.py
    ```
