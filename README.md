@@ -95,3 +95,5 @@ This is Project 3 of 3 in my data engineering portfolio.
 - [Project 1: Broken Miner](https://github.com/Lynixt/Broken-Miner) - Airflow, Docker, PostgreSQL, Telegram alerts
 - [Project 2: Superstore Warehouse](https://github.com/Lynixt/superstore-warehouse) - dbt, dimensional modeling, CI/CD
 - **Project 3: Wiki Stream** - Kafka, Databricks, real-time streaming
+
+[📁 View Full Portfolio](https://github.com/Lynixt/data-engineering-portfolio)
